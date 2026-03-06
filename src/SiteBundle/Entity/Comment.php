@@ -3,7 +3,7 @@
 namespace SiteBundle\Entity;
 
 use Doctrine\ORM\Mapping as ORM;
-use Doctrine\Common\Collections\ArrayCollection;
+// use Doctrine\Common\Collections\ArrayCollection;
 use Application\Sonata\UserBundle\Entity\User;
 use SiteBundle\Entity\Article;
 // use Symfony\Component\HttpFoundation\File\UploadedFile;

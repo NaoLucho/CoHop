@@ -28,15 +28,15 @@
                             {{item.content| striptags | slice(0,400) | raw }} ...
                         </div>
                         <a class="" href="{{path('builder_buildpageid',{'slug':'actu','id':(item.slug is empty? item.id:item.slug) })}}">
-                            > lire l'actualité</a>
+                            > {{categorie is same as('Events')? "voir l'évènement":"lire l'actualité"}}</a>
                     </div>
                 </div>
             {% endfor %}
         {% endif %}
-
+        
         {# pager #}
-        {% if request.get("slug") != 'news' %}
-            <a class="mb-5 d-flex justify-content-center" href="{{ path('builder_buildpage', {'slug': 'news'}) }}">> voir plus d'actualités</a>
+        {% if request.get("slug") != 'news' and request.get("slug") != 'events' %}
+            <a class="mb-5 d-flex justify-content-center" href="{{ path('builder_buildpage', {'slug': 'news'}) }}">> voir plus d'{{categorie is same as('Events')? "évènements":"actualités"}}</a>
         {% elseif pages > 1 and numpage is defined %}
             <nav class="single-pager mt-3">
                 <ul class="pagination justify-content-center">

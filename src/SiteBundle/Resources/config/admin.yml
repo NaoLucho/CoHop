@@ -28,3 +28,10 @@ services:
     tags:
       - { name: sonata.admin, manager_type: orm, group: "Métier", label: "Bières" }
     public: true
+
+  app.admin.salesoutlets:
+    class: SiteBundle\Admin\Sales_OutletsAdmin
+    arguments: [~, SiteBundle\Entity\Sales_Outlets, ~]
+    tags:
+      - { name: sonata.admin, manager_type: orm, group: "Métier", label: "Points de vente" }
+    public: true

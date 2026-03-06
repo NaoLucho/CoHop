@@ -1,0 +1,85 @@
+{% extends "BuilderPageBundle:BuildPage:buildpage.html.twig" %}
+
+{% if beer is not null %}
+	{% block title %}
+		{{beer.name}}
+		-
+		{{ parent() }}
+	{% endblock %}
+
+	{% block seoDescription %}
+		{% if beer.seoDesc is defined and beer.seoDesc != "" %}
+			"{{ beer.seoDesc }}"
+		{% else %}
+			{{ parent() }}
+		{% endif %}
+	{% endblock %}
+
+	{% block seoKeywords %}
+		{% if beer.seoKeywords is defined and beer.seoKeywords != "" %}
+			"{{ beer.seoKeywords }}"
+		{% else %}
+			{{ parent() }}
+		{% endif %}
+	{% endblock %}
+
+{% endif %}
+
+{% block maincontent %}
+	{% if beer is not null %}
+		{# {% if hasRights is defined and hasRights and (beer.isActive or is_granted('ROLE_ADMIN')) %} #}
+
+		{% if app.request.hasPreviousSession %}
+			{% for type, messages in app.session.flashBag.all %}
+				{% for message in messages %}
+					<div class="mt-4 alert alert-{{ type }}">
+						{{ message|trans({}, 'FOSUserBundle') }}
+					</div>
+				{% endfor %}
+			{% endfor %}
+		{% endif %}
+
+		<div
+			class="page_info">
+			{# <h1>Actualité</h1> #}
+			<div class="illustration title-page">{{beer.name}}</div>
+			<div class="d-flex row">
+				<div class="col-md-6">
+					{# <div class="subtitle-page">Publié le
+									                {{beer.publishedAt| date('d/m/Y')}}</div> #}
+					{# <img class="mt-2 img-illustration" src="{{ vich_uploader_asset(beer, 'photoFile') }}" alt="{{ beer.name }}"> #}
+				<img class="my-4 w-100 img-illustration" src="{{ vich_uploader_asset(beer, 'imageFile') }}" alt="photo {{ beer.name }}"> </div>
+				<div class="col-md-6">
+					<div class="content mt-4">{{beer.description | raw}}</div>
+					{# <div class="author"> Posté par {% if beer.author is not null %}{{ beer.author.username }}{% else %} un auteur anonyme.{% endif %}</div> #}
+				</div>
+			</div>
+			<a class="my-5 d-flex justify-content-center" href="{{ path('builder_buildpage', {'slug': 'bieres'}) }}">> retour à la liste des bières</a>
+		</div>
+		{# {% else %}
+				        <div>
+				            Vous n'êtes pas autorisés à consulter cet page (bière id:
+				            {{beer.id}})
+				        </div>
+				    {% endif %} #}
+	{% else %}
+		<div>
+			Il n'y a pas de bière avec cet identifiant.
+		</div>
+	{% endif %}
+
+{% endblock %}
+
+{% block stylesheets %}
+	{{ parent() }}
+	{% stylesheets '@SiteBundle/Resources/public/css/biere.css' %}
+	<link rel="stylesheet" href="{{ asset_url }}"/>
+	{% endstylesheets %}
+{% endblock %}
+
+{% block javascripts %}
+	{{ parent() }}
+	{# {% javascripts '@SiteBundle/Resources/public/js/biere.js' %}
+		        <script type="text/javascript" src="{{ asset_url }}"></script>
+		    {% endjavascripts %} #}
+{% endblock %}

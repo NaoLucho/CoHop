@@ -50,4 +50,4 @@ http.firewall=none
 ;
 ; default: production
 ;
-environment=development
+environment=production

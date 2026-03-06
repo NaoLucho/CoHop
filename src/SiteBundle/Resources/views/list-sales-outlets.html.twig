@@ -1,0 +1,75 @@
+{#
+ IF MAIN CONTENT
+ {% extends "BuilderPageBundle:BuildPage:buildpage.html.twig" %}
+
+{% block maincontent %} #}
+<div class="search-fields">
+	<form id="form-multiple-search" method="post" action="{{ path('builder_buildpage', {'slug':request.get("slug"),'p': 1 }) }}">
+		<div class="form__lieu row">
+			<input class="col-12 col-md" type="text" placeholder="Lieu" name="name" value="{{request.request.get('name')}}">
+			<input class="col-12 col-md" type="text" placeholder="Code postal" name="zipCode" value="{{request.request.get('zipCode')}}">
+			<input class="col-12 col-md" type="text" placeholder="Commune" name="city" value="{{request.request.get('city')}}">
+			<input class="col-12 col-md" type="text" placeholder="Département" name="department" value="{{request.request.get('department')}}">
+			<input type="submit" value="Rechercher">
+		</div>
+
+	</form>
+</div>
+<div class="list-items mt-2">
+	{% if items is defined %}
+		{% for item in items %}
+			{% if item is iterable %}
+				{% set item = item[0] %}
+			{% endif %}
+			<div class="item row">
+				<div class="info col-12">
+					<div class="title">
+						{{item.name}}
+					</div>
+				</div>
+				<div class="info col-12 col-md">
+					<div class="address">
+						{{item.address}}
+					</div>
+				</div>
+				<div class="info col">
+					<div class="zipCode">
+						{{item.zipCode}}
+					</div>
+				</div>
+				<div class="info col">
+					<div class="city">
+						{{item.city}}
+					</div>
+				</div>
+				<div class="info col">
+					<div class="department">
+						{{item.department}}
+					</div>
+				</div>
+			</div>
+		{% endfor %}
+	{% endif %}
+
+	{# pager #}
+	{% if pages is defined and pages > 1 and numpage is defined %}
+		<nav class="single-pager mt-3">
+			<ul class="pagination justify-content-center">
+				{% for p in 1..pages %}
+					<li class="{{ p == numpage ? 'active' : ''}}">
+						<a class="pager-item" index="{{loop.index}}" href="{{ path('builder_buildpage', {'slug': request.get("slug") , 'request' : request, 'p': p})}}">{{ loop.index }}</a>
+					</li>
+					{{ loop.index != loop.length ? '-'}}
+				{% endfor %}
+			</ul>
+		</nav>
+	{% endif %}
+</div>
+{# {% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    {% stylesheets '@SiteBundle/Resources/public/css/article.css' %}
+	    <link rel="stylesheet" href="{{ asset_url }}" />
+    {% endstylesheets %} 
+{% endblock %} #}

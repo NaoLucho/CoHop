@@ -1,0 +1,44 @@
+    <div class="list-items">
+        {% if items is defined %}
+            {% for item in items %}
+                {% if item is iterable %}
+                    {% set item = item[0] %}
+                {% endif %}
+                <div class="item row">
+                    <div class="illustration col-3">
+                        <a class="" href="{{path('builder_buildpageid',{'slug':'biere','id':item.id })}}">
+                            <img class="w-100" src="{{ vich_uploader_asset(item, 'imageFile') }}" alt="{{ item.name }}">
+                        </a>
+                    </div>
+                    <div class="info col">
+                        <div class="title">
+                            <a href="{{path('builder_buildpageid',{'slug':'biere','id':item.id })}}">{{item.name}}</a>
+                        </div>
+                        {# <div class="date">
+                            Publié le
+                            {{item.publishedAt| date('d/m/Y')}}
+                        </div> #}
+                        <div class="content">
+                            {{item.description | raw }}
+                        </div>
+                        <a class="" href="{{path('builder_buildpageid',{'slug':'biere','id':item.id })}}">
+                            > détails</a>
+                    </div>
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        {# pager #}
+        {% if pages is defined and pages > 1 and numpage is defined %}
+            <nav class="single-pager mt-3">
+                <ul class="pagination justify-content-center">
+                    {% for p in 1..pages %}
+                        <li class="{{ p == numpage ? 'active' : ''}}">
+                            <a class="pager-item" index="{{loop.index}}" href="{{ path('builder_buildpage', {'slug': request.get("slug") , 'request' : request, 'p': p})}}">{{ loop.index }}</a>
+                        </li>
+                        {{ loop.index != loop.length ? '-'}}
+                    {% endfor %}
+                </ul>
+            </nav>
+        {% endif %}
+    </div>
